@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Njabulo Bongani Xulu — Economics and HRM graduate, founder of OmniScale, builder of Thryve, and independent quantitative trading researcher based in Port Shepstone, South Africa.">
+  <meta name="theme-color" content="#0B0D0F">
+  <title>Njabulo Bongani Xulu — Economic Systems &amp; Research</title>
+
+  <!-- Editorial serif (Newsreader), crisp UI sans (IBM Plex Sans), and terminal monospace (IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- Relative path for seamless GitHub Pages deployment -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Chart.js CDN used strictly for the Quant Research interactive equity curve -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Editorial / Terminal Masthead Strip -->
+  <div class="masthead-bar" role="region" aria-label="Location and academic metadata">
+    <div class="container masthead-inner">
+      <span class="mono-meta">PORT SHEPSTONE, ZA // 30.7414&deg;S 30.4550&deg;E</span>
+      <span class="mono-meta masthead-center">BCOM ECONOMICS &amp; HRM &middot; UNIZULU (2026 / GRAD. MAY 2027)</span>
+      <span class="mono-meta" id="sast-clock" aria-live="off">SAST --:--:--</span>
+    </div>
+  </div>
+
+  <!-- Primary Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Njabulo Bongani Xulu home">
+        <span class="brand-code">NBX</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-sub">PORTFOLIO</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="nav-toggle-label">MENU</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#ventures" class="nav-link"><span class="nav-idx">01</span> Ventures</a></li>
+          <li><a href="#thryve-demo" class="nav-link"><span class="nav-idx">02</span> Thryve Model</a></li>
+          <li><a href="#quant-demo" class="nav-link"><span class="nav-idx">03</span> Quant Lab</a></li>
+          <li><a href="#skills" class="nav-link"><span class="nav-idx">04</span> Skills</a></li>
+          <li><a href="#contact" class="nav-link"><span class="nav-idx">05</span> Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         SECTION 00: HERO + INTERACTIVE COMMAND LINE + PORTRAIT
+         ========================================================= -->
+    <section id="top" class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column: Positioning, Bio Dossier & Interactive Terminal -->
+          <div class="hero-primary">
+            <p class="eyebrow">ECONOMIC SYSTEMS &middot; DATA &middot; RESEARCH</p>
+            <h1 id="hero-heading" class="hero-title">Njabulo Bongani Xulu</h1>
+            <p class="hero-positioning">
+              I build systems that turn economic data into decisions.
+            </p>
+
+            <!-- Plain-English Dossier Strip -->
+            <dl class="dossier-grid" aria-label="Profile overview">
+              <div class="dossier-item">
+                <dt>Base</dt>
+                <dd>Port Shepstone, South Africa (Age 20)</dd>
+              </div>
+              <div class="dossier-item">
+                <dt>Education</dt>
+                <dd>BCom Economics &amp; Human Resource Management, University of Zululand &mdash; completed 2026, graduating May 2027</dd>
+              </div>
+              <div class="dossier-item">
+                <dt>Active Focus</dt>
+                <dd>Founder of OmniScale, building Thryve, and conducting systematic quant trading research</dd>
+              </div>
+            </dl>
+
+            <!-- Interactive Command Line -->
+            <div class="terminal-box" id="terminal-box" role="region" aria-label="Interactive portfolio command line">
+              <div class="terminal-header">
+                <span class="terminal-title">NBX_TERMINAL // INTERACTIVE BRIEFING</span>
+                <span class="terminal-hint">TYPE: help, about, projects, skills, contact</span>
+              </div>
+
+              <div
+                class="terminal-output"
+                id="terminal-output"
+                role="log"
+                aria-live="polite"
+                aria-relevant="additions text"
+                tabindex="0"
+              >
+                <div class="term-line term-muted">
+                  Session initialised. Enter a command below or select a shortcut.
+                </div>
+                <div class="term-line">
+                  Available commands: <span class="term-cmd">help</span>, <span class="term-cmd">about</span>, <span class="term-cmd">projects</span>, <span class="term-cmd">skills</span>, <span class="term-cmd">contact</span>, <span class="term-cmd">clear</span>.
+                </div>
+              </div>
+
+              <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+                <label for="terminal-input" class="sr-only">Enter terminal command</label>
+                <span class="term-prompt" aria-hidden="true">nxulu@za:~$</span>
+                <input
+                  type="text"
+                  id="terminal-input"
+                  name="command"
+                  class="terminal-input"
+                  placeholder="Enter command (e.g. help)"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                >
+                <button type="submit" class="term-submit">RUN</button>
+              </form>
+
+              <div class="terminal-shortcuts" aria-label="Quick terminal commands">
+                <button type="button" class="term-chip" data-cmd="help">help</button>
+                <button type="button" class="term-chip" data-cmd="about">about</button>
+                <button type="button" class="term-chip" data-cmd="projects">projects</button>
+                <button type="button" class="term-chip" data-cmd="skills">skills</button>
+                <button type="button" class="term-chip" data-cmd="contact">contact</button>
+                <button type="button" class="term-chip" data-cmd="clear">clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Portrait Frame -->
+          <aside class="hero-portrait-col" aria-label="Portrait of Njabulo Bongani Xulu">
+            <figure class="portrait-figure">
+              <div class="portrait-frame" id="portrait-frame">
+                <img
+                  src="24602.jpg"
+                  alt="Portrait of Njabulo Bongani Xulu standing outdoors near the KwaZulu-Natal coastline in South Africa"
+                  class="portrait-img"
+                  id="portrait-img"
+                  width="600"
+                  height="690"
+                  loading="eager"
+                  decoding="async"
+                >
+                <div class="portrait-fallback" id="portrait-fallback" hidden>
+                  <span class="portrait-fallback-code">NBX</span>
+                  <span class="portrait-fallback-note">Place 24602.jpg in the project root directory.</span>
+                </div>
+              </div>
+              <figcaption class="portrait-caption">
+                <span class="caption-fig">FIG. 01</span>
+                <span class="caption-text">N. B. Xulu &mdash; Port Shepstone, KZN</span>
+              </figcaption>
+            </figure>
+
+            <div class="status-ledger" aria-label="Current work status summary">
+              <div class="ledger-header">CURRENT STATUS LEDGER</div>
+              <div class="ledger-row">
+                <span class="ledger-name">OmniScale</span>
+                <span class="status-badge status-live">LIVE</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-name">Thryve</span>
+                <span class="status-badge status-dev">IN DEVELOPMENT</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-name">Quant Research</span>
+                <span class="status-badge status-research">RESEARCH</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 01: VENTURES BOARD (EXPANDABLE CARDS)
+         ========================================================= -->
+    <section id="ventures" class="editorial-section" aria-labelledby="ventures-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">01 / VENTURES BOARD</div>
+          <h2 id="ventures-heading" class="section-title">Active Ventures &amp; Research</h2>
+          <p class="section-lead">
+            Three distinct tracks spanning operational business delivery, South African public economic data, and systematic market research. Select any card to inspect the underlying problem, build scope, current stage, and next milestone.
+          </p>
+        </div>
+
+        <div class="ventures-grid">
+          <!-- Venture 1: OmniScale -->
+          <article class="venture-card" data-venture="omniscale">
+            <button
+              type="button"
+              class="venture-trigger"
+              aria-expanded="false"
+              aria-controls="panel-omniscale"
+              id="trigger-omniscale"
+            >
+              <div class="venture-top">
+                <span class="venture-num">V-01</span>
+                <span class="status-badge status-live">LIVE</span>
+              </div>
+              <h3 class="venture-title">OmniScale</h3>
+              <p class="venture-summary">
+                Independent South African services business focused on structured digital execution and operational support for growing firms.
+              </p>
+              <span class="venture-action" aria-hidden="true">
+                <span class="action-text">INSPECT BRIEF</span>
+                <span class="action-indicator">+</span>
+              </span>
+            </button>
+
+            <div
+              id="panel-omniscale"
+              class="venture-details"
+              role="region"
+              aria-labelledby="trigger-omniscale"
+              hidden
+            >
+              <dl class="detail-list">
+                <div class="detail-row">
+                  <dt>The Problem</dt>
+                  <dd>Small and mid-sized businesses often lose momentum to fragmented digital workflows, unclear commercial messaging, and inconsistent operational follow-through.</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>What I&rsquo;m Building</dt>
+                  <dd>A lean, direct-execution services business delivering practical web, workflow, and operational systems tailored to South African commercial realities.</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Current Stage</dt>
+                  <dd>Live and operating independently as my active commercial venture alongside my software and quantitative research work.</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>What&rsquo;s Next</dt>
+                  <dd>Standardising repeatable delivery processes, sharpening service scope, and documenting recurring operational bottlenecks into reusable internal tools.</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- Venture 2: Thryve -->
+          <article class="venture-card" data-venture="thryve">
+            <button
+              type="button"
+              class="venture-trigger"
+              aria-expanded="false"
+              aria-controls="panel-thryve"
+              id="trigger-thryve"
+            >
+              <div class="venture-top">
+                <span class="venture-num">V-02</span>
+                <span class="status-badge status-dev">IN DEVELOPMENT</span>
+              </div>
+              <h3 class="venture-title">Thryve</h3>
+              <p class="venture-summary">
+                South African economic intelligence platform translating municipal finance, labour market releases, and sector data into decision-ready indicators.
+              </p>
+              <span class="venture-action" aria-hidden="true">
+                <span class="action-text">INSPECT BRIEF</span>
+                <span class="action-indicator">+</span>
+              </span>
+            </button>
+
+            <div
+              id="panel-thryve"
+              class="venture-details"
+              role="region"
+              aria-labelledby="trigger-thryve"
+              hidden
+            >
+              <dl class="detail-list">
+                <div class="detail-row">
+                  <dt>The Problem</dt>
+                  <dd>Critical South African public datasets &mdash; from National Treasury municipal reports to Stats SA labour releases &mdash; sit inside dense tables and PDFs that are slow to compare and easy to misread.</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>What I&rsquo;m Building</dt>
+                  <dd>A structured economic intelligence layer that cleans public datasets, computes transparent fiscal and workforce health metrics, and explains what the numbers mean in plain English.</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Current Stage</dt>
+                  <dd>In active development. Core indicator definitions, municipal finance scoring logic, and data ingestion specifications are currently being built and refined.</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>What&rsquo;s Next</dt>
+                  <dd>Shipping the first municipal finance benchmarking module built on audited public National Treasury datasets and validating outputs against official fiscal norms.</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- Venture 3: Systematic Quant Research -->
+          <article class="venture-card" data-venture="quant">
+            <button
+              type="button"
+              class="venture-trigger"
+              aria-expanded="false"
+              aria-controls="panel-quant"
+              id="trigger-quant"
+            >
+              <div class="venture-top">
+                <span class="venture-num">V-03</span>
+                <span class="status-badge status-research">RESEARCH</span>
+              </div>
+              <h3 class="venture-title">Systematic Quant Research</h3>
+              <p class="venture-summary">
+                Rule-based research project testing hypotheses across FX markets and gold with strict data validation and out-of-sample discipline.
+              </p>
+              <span class="venture-action" aria-hidden="true">
+                <span class="action-text">INSPECT BRIEF</span>
+                <span class="action-indicator">+</span>
+              </span>
+            </button>
+
+            <div
+              id="panel-quant"
+              class="venture-details"
+              role="region"
+              aria-labelledby="trigger-quant"
+              hidden
+            >
+              <dl class="detail-list">
+                <div class="detail-row">
+                  <dt>The Problem</dt>
+                  <dd>Discretionary trading is vulnerable to hindsight bias and emotional decisions, while poorly designed backtests mistake historical noise for durable market edge.</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>What I&rsquo;m Building</dt>
+                  <dd>A Python-based research workflow focused on filtering bad historical price ticks, codifying testable rules on FX pairs and XAUUSD, and evaluating performance under realistic friction.</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Current Stage</dt>
+                  <dd>Research phase. Documenting null results, checking data integrity, and testing simple structural baselines before adding any model complexity.</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>What&rsquo;s Next</dt>
+                  <dd>Expanding walk-forward validation across multiple volatility regimes and stress-testing sensitivity to spread, slippage, and execution assumptions.</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02: THRYVE TEASER DEMO (MUNICIPAL FINANCE CHECKER)
+         ========================================================= -->
+    <section id="thryve-demo" class="editorial-section" aria-labelledby="thryve-heading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <div class="section-index">02 / THRYVE TEASER MODEL</div>
+            <h2 id="thryve-heading" class="section-title">Municipal Finance Health Checker</h2>
+            <p class="section-lead">
+              A lightweight preview of how Thryve turns municipal financial ratios into plain-English diagnostics. Adjust the three indicators below to evaluate liquidity, billing collection, and capital execution.
+            </p>
+          </div>
+          <div class="disclosure-tag" aria-label="Data disclosure">
+            Illustrative &ndash; simplified model.
+          </div>
+        </div>
+
+        <div class="interactive-panel thryve-panel">
+          <!-- Controls Column -->
+          <div class="thryve-controls">
+            <div class="presets-bar" aria-label="Sample municipal profiles">
+              <span class="presets-label">SAMPLE PROFILES:</span>
+              <button type="button" class="preset-btn" data-ratio="1.75" data-collection="95" data-capex="94">Balanced Metro</button>
+              <button type="button" class="preset-btn" data-ratio="0.75" data-collection="68" data-capex="58">Cash-Strapped Local</button>
+              <button type="button" class="preset-btn" data-ratio="1.90" data-collection="88" data-capex="46">Low CapEx Execution</button>
+            </div>
+
+            <!-- Slider 1: Current Ratio -->
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="slider-ratio" class="slider-label">Current Ratio (Short-Term Liquidity)</label>
+                <output for="slider-ratio" id="val-ratio" class="slider-value">1.35x</output>
+              </div>
+              <input
+                type="range"
+                id="slider-ratio"
+                class="range-input"
+                min="0.20"
+                max="3.00"
+                step="0.05"
+                value="1.35"
+                aria-describedby="hint-ratio"
+              >
+              <div class="slider-scale" id="hint-ratio">
+                <span>0.20x</span>
+                <span class="norm-marker">Ref. norm: 1.50x &ndash; 2.00x</span>
+                <span>3.00x</span>
+              </div>
+            </div>
+
+            <!-- Slider 2: Debtors Collection Rate -->
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="slider-collection" class="slider-label">Debtors Collection Rate</label>
+                <output for="slider-collection" id="val-collection" class="slider-value">84%</output>
+              </div>
+              <input
+                type="range"
+                id="slider-collection"
+                class="range-input"
+                min="40"
+                max="100"
+                step="1"
+                value="84"
+                aria-describedby="hint-collection"
+              >
+              <div class="slider-scale" id="hint-collection">
+                <span>40%</span>
+                <span class="norm-marker">Ref. norm: 95%+</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <!-- Slider 3: Capital Budget Spent -->
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="slider-capex" class="slider-label">Capital Budget Spent</label>
+                <output for="slider-capex" id="val-capex" class="slider-value">78%</output>
+              </div>
+              <input
+                type="range"
+                id="slider-capex"
+                class="range-input"
+                min="20"
+                max="115"
+                step="1"
+                value="78"
+                aria-describedby="hint-capex"
+              >
+              <div class="slider-scale" id="hint-capex">
+                <span>20%</span>
+                <span class="norm-marker">Ref. norm: 95% &ndash; 100%</span>
+                <span>115%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Readout Column -->
+          <div class="thryve-readout" aria-live="polite" aria-atomic="true">
+            <div class="readout-top">
+              <span class="readout-label">COMPOSITE HEALTH SCORE</span>
+              <span class="readout-band" id="thryve-band">CONSTRAINED</span>
+            </div>
+
+            <div class="score-display" id="thryve-score-box">
+              <span class="score-number" id="thryve-score">67</span>
+              <span class="score-denom">/ 100</span>
+            </div>
+
+            <div class="score-meter-track" aria-hidden="true">
+              <div class="score-meter-fill" id="thryve-meter-fill"></div>
+            </div>
+
+            <p class="readout-explanation" id="thryve-explanation">
+              Liquidity is slightly below benchmark while uncollected bills limit cash flexibility.
+            </p>
+
+            <div class="subscores-grid" aria-label="Component indicator breakdown">
+              <div class="subscore-cell">
+                <span class="subscore-name">LIQUIDITY (40%)</span>
+                <span class="subscore-val" id="sub-ratio">--</span>
+              </div>
+              <div class="subscore-cell">
+                <span class="subscore-name">COLLECTION (40%)</span>
+                <span class="subscore-val" id="sub-collection">--</span>
+              </div>
+              <div class="subscore-cell">
+                <span class="subscore-name">CAPEX EXEC (20%)</span>
+                <span class="subscore-val" id="sub-capex">--</span>
+              </div>
+            </div>
+
+            <p class="model-footnote">
+              Illustrative &ndash; simplified model. Weights liquidity (40%), debtors collection (40%), and capital execution (20%) against public MFMA reference ranges. Real municipal audits require multi-year cash coverage, creditor days, and irregular expenditure context.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03: QUANT RESEARCH DEMO (EQUITY CURVE CHART)
+         ========================================================= -->
+    <section id="quant-demo" class="editorial-section" aria-labelledby="quant-heading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <div class="section-index">03 / QUANT RESEARCH LAB</div>
+            <h2 id="quant-heading" class="section-title">Moving-Average Crossover vs. Buy-and-Hold</h2>
+            <p class="section-lead">
+              A synthetic regime-switching price simulation comparing a 10/30-day simple moving-average crossover (long or cash, shifted by one bar with 5 bps switching cost) against passive buy-and-hold.
+            </p>
+          </div>
+          <div class="disclosure-tag" aria-label="Data disclosure">
+            Illustrative data.
+          </div>
+        </div>
+
+        <div class="interactive-panel quant-panel">
+          <!-- Top Control & Warning Bar -->
+          <div class="quant-toolbar">
+            <div class="quant-meta-group">
+              <span class="mono-pill" id="quant-regime">REGIME: --</span>
+              <span class="mono-pill">WINDOW: 220 SYNTHETIC SESSIONS</span>
+              <span class="mono-pill">RULE: SMA(10) &gt; SMA(30)</span>
+            </div>
+            <button type="button" class="btn-accent" id="regen-data-btn">
+              REGENERATE DATA
+            </button>
+          </div>
+
+          <!-- Chart Container -->
+          <div class="chart-stage">
+            <canvas
+              id="quant-chart"
+              role="img"
+              aria-label="Line chart comparing illustrative equity curves for a 10/30 moving average strategy and buy-and-hold on synthetic market data"
+            ></canvas>
+            <div id="chart-fallback" class="chart-fallback" hidden>
+              Chart library could not load (offline or blocked CDN). Summary telemetry remains calculated below.
+            </div>
+          </div>
+
+          <!-- Telemetry Readouts -->
+          <div class="quant-metrics" aria-live="polite">
+            <div class="metric-cell">
+              <span class="metric-label">SMA STRATEGY RETURN</span>
+              <span class="metric-value" id="metric-ma-ret">--</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">BUY &amp; HOLD RETURN</span>
+              <span class="metric-value" id="metric-bh-ret">--</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">SMA MAX DRAWDOWN</span>
+              <span class="metric-value" id="metric-ma-dd">--</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">BUY &amp; HOLD MAX DD</span>
+              <span class="metric-value" id="metric-bh-dd">--</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">REGIME SWITCHES</span>
+              <span class="metric-value" id="metric-trades">--</span>
+            </div>
+          </div>
+
+          <!-- Mandatory Honest Out-of-Sample Research Note -->
+          <div class="research-callout" role="note" aria-label="Out-of-sample research caution">
+            <span class="callout-tag">RESEARCH NOTE</span>
+            <p class="callout-text">
+              <strong>Illustrative data.</strong> Most rule-based trading strategies fail out-of-sample. Notice how regenerating the series flips the winner depending on whether the synthetic market trends or whipsaws &mdash; an in-sample backtest without transaction friction, regime stress-testing, and strict out-of-sample validation is not evidence of durable edge.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04: SKILLS (INTERACTIVE FILTERABLE LIST)
+         ========================================================= -->
+    <section id="skills" class="editorial-section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">04 / CAPABILITIES</div>
+          <h2 id="skills-heading" class="section-title">Skills &amp; Working Domains</h2>
+          <p class="section-lead">
+            Structured across economic analysis, quantitative data workflows, and implementation code. Filter by category to inspect each working area.
+          </p>
+        </div>
+
+        <div class="skills-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter skills by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+              All <span class="filter-count" data-count="all">10</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="economics" aria-pressed="false">
+              Economics <span class="filter-count" data-count="economics">5</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">
+              Data <span class="filter-count" data-count="data">3</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="code" aria-pressed="false">
+              Code <span class="filter-count" data-count="code">2</span>
+            </button>
+          </div>
+          <p class="skills-status" id="skills-status" aria-live="polite">Showing 10 of 10 skills</p>
+        </div>
+
+        <!-- Filterable Structured Table / List (No percentage bars) -->
+        <ul class="skills-list" id="skills-list">
+          <li class="skill-row" data-category="economics">
+            <div class="skill-main">
+              <span class="skill-name">Macro / Microeconomics</span>
+              <span class="skill-context">Monetary policy transmission, price dynamics, market structure, and South African macroeconomic indicators.</span>
+            </div>
+            <span class="skill-group-tag">ECONOMICS</span>
+          </li>
+
+          <li class="skill-row" data-category="economics">
+            <div class="skill-main">
+              <span class="skill-name">Fiscal Policy Analysis</span>
+              <span class="skill-context">Public finance evaluation, National Treasury budgets, and municipal liquidity and capital execution norms.</span>
+            </div>
+            <span class="skill-group-tag">ECONOMICS</span>
+          </li>
+
+          <li class="skill-row" data-category="economics">
+            <div class="skill-main">
+              <span class="skill-name">FX Market Analysis</span>
+              <span class="skill-context">Currency pair drivers, interest-rate differentials, macroeconomic event risk, and gold (XAUUSD) price structure.</span>
+            </div>
+            <span class="skill-group-tag">ECONOMICS</span>
+          </li>
+
+          <li class="skill-row" data-category="economics">
+            <div class="skill-main">
+              <span class="skill-name">Organizational Development</span>
+              <span class="skill-context">Diagnosing operational workflows, incentive alignment, and institutional capacity within growing organisations.</span>
+            </div>
+            <span class="skill-group-tag">ECONOMICS / HRM</span>
+          </li>
+
+          <li class="skill-row" data-category="economics">
+            <div class="skill-main">
+              <span class="skill-name">Human Resource Management</span>
+              <span class="skill-context">South African labour frameworks, workforce planning, performance systems, and people operations.</span>
+            </div>
+            <span class="skill-group-tag">ECONOMICS / HRM</span>
+          </li>
+
+          <li class="skill-row" data-category="data">
+            <div class="skill-main">
+              <span class="skill-name">Econometrics</span>
+              <span class="skill-context">Regression modelling, time-series hypothesis testing, structural relationships, and statistical validation.</span>
+            </div>
+            <span class="skill-group-tag">DATA</span>
+          </li>
+
+          <li class="skill-row" data-category="data">
+            <div class="skill-main">
+              <span class="skill-name">Workforce Analytics</span>
+              <span class="skill-context">Translating employment, turnover, productivity, and regional labour datasets into clear management metrics.</span>
+            </div>
+            <span class="skill-group-tag">DATA</span>
+          </li>
+
+          <li class="skill-row" data-category="data">
+            <div class="skill-main">
+              <span class="skill-name">Excel</span>
+              <span class="skill-context">Financial modelling, ratio diagnostics, dynamic lookup structures, and clean summary reporting.</span>
+            </div>
+            <span class="skill-group-tag">DATA</span>
+          </li>
+
+          <li class="skill-row" data-category="code">
+            <div class="skill-main">
+              <span class="skill-name">Python</span>
+              <span class="skill-context">Data cleaning, time-series analysis, tick/bar anomaly checks, and systematic strategy research scripts.</span>
+            </div>
+            <span class="skill-group-tag">CODE</span>
+          </li>
+
+          <li class="skill-row" data-category="code">
+            <div class="skill-main">
+              <span class="skill-name">HTML / CSS</span>
+              <span class="skill-context">Semantic, accessible, responsive web interfaces built cleanly without unnecessary framework overhead.</span>
+            </div>
+            <span class="skill-group-tag">CODE</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 05: CONTACT
+         ========================================================= -->
+    <section id="contact" class="editorial-section section-last" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">05 / CONTACT</div>
+          <h2 id="contact-heading" class="section-title">Direct Channels</h2>
+          <p class="section-lead">
+            Open to conversations regarding OmniScale engagements, South African economic data collaborations for Thryve, and graduate roles in economics, analytics, or human resources.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Channel 1: Email -->
+          <div class="contact-card">
+            <span class="contact-type">EMAIL</span>
+            <a href="mailto:Nxulu6118@gmail.com" class="contact-value">[Nxulu6118@gmail.com]</a>
+            <div class="contact-actions">
+              <a href="mailto:Nxulu6118@gmail.com" class="contact-link">SEND EMAIL</a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="Nxulu6118@gmail.com"
+                aria-label="Copy email address Nxulu6118@gmail.com"
+              >
+                COPY
+              </button>
+            </div>
+          </div>
+
+          <!-- Channel 2: Secondary Link Placeholder -->
+          <div class="contact-card">
+            <span class="contact-type">PROFILE / LINK PLACEHOLDER</span>
+            <p class="contact-value contact-placeholder">[]</p>
+            <div class="contact-actions">
+              <span class="contact-note">Add your LinkedIn or GitHub URL in index.html</span>
+            </div>
+          </div>
+
+          <!-- Channel 3: WhatsApp -->
+          <div class="contact-card">
+            <span class="contact-type">WHATSAPP</span>
+            <a href="https://wa.me/27818745619" target="_blank" rel="noopener noreferrer" class="contact-value">[WHATSAPP: 081 874 5619]</a>
+            <div class="contact-actions">
+              <a href="https://wa.me/27818745619" target="_blank" rel="noopener noreferrer" class="contact-link">OPEN WHATSAPP</a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="081 874 5619"
+                aria-label="Copy WhatsApp number 081 874 5619"
+              >
+                COPY
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline status notification for clipboard actions -->
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="footer-year">2026</span> Njabulo Bongani Xulu &mdash; Port Shepstone, South Africa.
+      </p>
+      <p class="footer-tech">
+        Plain HTML, CSS &amp; Vanilla JS &middot; No trackers &middot; Built for GitHub Pages.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
